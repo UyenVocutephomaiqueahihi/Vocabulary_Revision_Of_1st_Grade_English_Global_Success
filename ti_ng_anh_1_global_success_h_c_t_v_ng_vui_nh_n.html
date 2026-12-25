@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Tiếng Anh 1 Global Success - Học Từ Vựng Vui Nhộn</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Nunito & Quicksand (Rounded, child-friendly) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Base & iPad Touch Optimizations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      box-sizing: border-box;
+    }
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    body {
+      font-family: 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    /* Theme Definitions */
+    body.theme-candy {
+      --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #e0f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #ec4899;
+      --primary-dark: #db2777;
+      --secondary: #8b5cf6;
+      --accent: #38bdf8;
+      --text-main: #4a044e;
+      --text-muted: #86198f;
+      --soft-bg: #fdf2f8;
+      --border-color: #fbcfe8;
+    }
+    body.theme-dino {
+      --bg-gradient: linear-gradient(135deg, #d1fae5 0%, #fef9c3 55%, #ffedd5 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --secondary: #f59e0b;
+      --accent: #fb923c;
+      --text-main: #064e3b;
+      --text-muted: #047857;
+      --soft-bg: #ecfdf5;
+      --border-color: #a7f3d0;
+    }
+    body.theme-garden {
+      --bg-gradient: linear-gradient(135deg, #dcfce7 0%, #ffedd5 50%, #f3e8ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --secondary: #a855f7;
+      --accent: #fb7185;
+      --text-main: #14532d;
+      --text-muted: #166534;
+      --soft-bg: #f0fdf4;
+      --border-color: #bbf7d0;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+    }
+
+    .theme-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border-color);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 6px 0 var(--primary-dark), 0 10px 15px -3px rgba(0,0,0,0.1);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--primary-dark), 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .tap-card {
+      background: white;
+      border: 3px solid var(--border-color);
+      box-shadow: 0 6px 0 var(--border-color);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .tap-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--border-color);
+    }
+    .tap-card.correct-state {
+      border-color: #22c55e !important;
+      background-color: #f0fdf4 !important;
+      box-shadow: 0 6px 0 #16a34a !important;
+      animation: popSuccess 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Gentle Feedback Animations */
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-1deg); }
+      40% { transform: translateX(7px) rotate(1deg); }
+      60% { transform: translateX(-5px) rotate(-0.5deg); }
+      80% { transform: translateX(5px) rotate(0.5deg); }
+    }
+    .wiggle {
+      animation: gentleWiggle 0.45s ease-in-out;
+      border-color: #fcd34d !important; /* Warm yellow, never harsh red */
+      background-color: #fffbeb !important;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-18px) scale(1.05, 0.95); }
+      50% { transform: translateY(0) scale(0.95, 1.05); }
+      70% { transform: translateY(-8px) scale(1.02, 0.98); }
+    }
+    .gift-bounce {
+      animation: bounceGift 1.4s infinite;
+    }
+
+    /* Custom Scrollbar for smooth iPad feel */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 10px; }
+
+    /* Hide views smoothly */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Letter tile */
+    .letter-tile {
+      min-width: 56px;
+      height: 60px;
+      font-size: 1.75rem;
+      font-weight: 900;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+    .letter-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.12); }
+
+    /* Floating BG Decor */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-decor span {
+      position: absolute;
+      opacity: 0.35;
+      font-size: 2.2rem;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="theme-candy">
+
+  <!-- Background Decorations (Updated by Theme) -->
+  <div class="bg-decor" id="bg-decor"></div>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- First-Touch Audio Unlock Overlay (iOS/iPadOS Safari) -->
+  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(255,255,255,0.65); backdrop-filter: blur(12px);">
+    <div class="theme-card rounded-3xl p-6 sm:p-10 max-w-lg w-full text-center relative overflow-hidden">
+      <div class="text-6xl sm:text-7xl mb-3 float-slow" id="welcome-companion">🐰</div>
+      <h1 class="text-2xl sm:text-3xl font-black mb-2" style="color: var(--primary);">Tiếng Anh 1 Global Success</h1>
+      <p class="text-base sm:text-lg font-bold mb-6 opacity-80">Cùng chơi và học 60 từ vựng siêu vui nhé!</p>
+      
+      <!-- Theme Picker right on Entry -->
+      <div class="mb-6">
+        <p class="text-sm font-extrabold uppercase tracking-wider mb-3 opacity-70">Chọn thế giới của bé:</p>
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <button onclick="setTheme('candy')" class="theme-pick-btn p-3 rounded-2xl border-2 border-pink-300 bg-pink-50 hover:scale-105 transition flex flex-col items-center gap-1" data-theme="candy">
+            <span class="text-2xl sm:text-3xl">🐰</span>
+            <span class="text-xs sm:text-sm font-extrabold text-pink-700 leading-tight">Vũ trụ<br>kẹo ngọt</span>
+          </button>
+          <button onclick="setTheme('dino')" class="theme-pick-btn p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 hover:scale-105 transition flex flex-col items-center gap-1" data-theme="dino">
+            <span class="text-2xl sm:text-3xl">🦕</span>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 leading-tight">Khủng long<br>mini</span>
+          </button>
+          <button onclick="setTheme('garden')" class="theme-pick-btn p-3 rounded-2xl border-2 border-green-300 bg-green-50 hover:scale-105 transition flex flex-col items-center gap-1" data-theme="garden">
+            <span class="text-2xl sm:text-3xl">🦊</span>
+            <span class="text-xs sm:text-sm font-extrabold text-green-700 leading-tight">Khu vườn<br>bí mật</span>
+          </button>
+        </div>
+      </div>
+
+      <button onclick="unlockAndStart()" class="btn-primary w-full py-4 rounded-2xl text-xl font-black tracking-wide flex items-center justify-center gap-2">
+        <span>🔊</span> Bắt đầu / Mở âm thanh
+      </button>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-5 min-h-screen flex flex-col">
+
+    <!-- Top Header Bar -->
+    <header class="theme-card rounded-3xl px-4 py-2.5 sm:px-5 sm:py-3 mb-4 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer" onclick="goHome()">
+        <span class="text-3xl sm:text-4xl" id="header-companion">🐰</span>
+        <div>
+          <h2 class="text-base sm:text-xl font-black leading-tight" style="color: var(--primary);">Tiếng Anh 1</h2>
+          <p class="text-[11px] sm:text-xs font-bold opacity-70 hidden sm:block">Global Success Flashcards</p>
+        </div>
+      </div>
+
+      <!-- Center Progress Pills -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full font-black text-sm sm:text-base flex items-center gap-1.5 shadow-inner">
+          <span>⭐</span> <span id="stat-stars">0</span>
+        </div>
+        <button onclick="openStickerBook()" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1.5 rounded-full font-black text-sm sm:text-base flex items-center gap-1.5 transition">
+          <span>🎁</span> <span id="stat-stickers">0</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Accent + Hidden Teacher Gear -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleAccent()" id="accent-btn" class="px-2.5 py-1.5 rounded-full bg-white border-2 text-xs font-black shadow-sm" style="border-color: var(--border-color);" title="Đổi giọng đọc">
+          US 🇺🇸
+        </button>
+        <button onclick="openTeacherGate()" class="w-10 h-10 rounded-full bg-white/80 hover:bg-white border-2 flex items-center justify-center text-lg shadow-sm opacity-75 hover:opacity-100 transition" style="border-color: var(--border-color);" title="Góc giáo viên">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME SCREEN (Unit & Game Selection) -->
+    <main id="view-home" class="view-section active flex-1">
+      
+      <!-- Theme Switcher Mini Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase opacity-70">Theme:</span>
+          <button onclick="setTheme('candy')" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700 border border-pink-300">🐰 Kẹo ngọt</button>
+          <button onclick="setTheme('dino')" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700 border border-emerald-300">🦕 Khủng long</button>
+          <button onclick="setTheme('garden')" class="px-3 py-1 rounded-full text-xs font-extrabold bg-green-100 text-green-700 border border-green-300">🦊 Khu vườn</button>
+        </div>
+        <div id="weak-words-banner" class="hidden">
+          <button onclick="startSpecialRound('weak')" class="px-3 py-1 rounded-full text-xs font-black bg-amber-200 text-amber-900 border border-amber-400 animate-pulse">
+            📝 Ôn <span id="weak-count-home">0</span> từ hay quên
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Minigame Mode Selector -->
+      <section class="theme-card rounded-3xl p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">🎮 Chọn trò chơi</h3>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white/80 opacity-80">Chặng ngắn 4–5 từ</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3" id="game-mode-buttons">
+          <button onclick="selectGameMode('mixed')" data-mode="mixed" class="mode-btn tap-card rounded-2xl p-3 text-center flex flex-col items-center gap-1">
+            <span class="text-3xl">🎲</span>
+            <span class="text-xs sm:text-sm font-black">Tổng hợp</span>
+            <span class="text-[10px] font-bold opacity-60">Trộn 4 trò</span>
+          </button>
+          <button onclick="selectGameMode('listen-pic')" data-mode="listen-pic" class="mode-btn tap-card rounded-2xl p-3 text-center flex flex-col items-center gap-1">
+            <span class="text-3xl">👂🖼️</span>
+            <span class="text-xs sm:text-sm font-black">Nghe & Bắt vật</span>
+            <span class="text-[10px] font-bold opacity-60">Âm thanh → Hình</span>
+          </button>
+          <button onclick="selectGameMode('word-pic')" data-mode="word-pic" class="mode-btn tap-card rounded-2xl p-3 text-center flex flex-col items-center gap-1">
+            <span class="text-3xl">🔤🖼️</span>
+            <span class="text-xs sm:text-sm font-black">Ghép cặp thẻ</span>
+            <span class="text-[10px] font-bold opacity-60">Từ → Hình</span>
+          </button>
+          <button onclick="selectGameMode('listen-word')" data-mode="listen-word" class="mode-btn tap-card rounded-2xl p-3 text-center flex flex-col items-center gap-1">
+            <span class="text-3xl">👂🔤</span>
+            <span class="text-xs sm:text-sm font-black">Săn chữ đúng</span>
+            <span class="text-[10px] font-bold opacity-60">Âm thanh → Chữ</span>
+          </button>
+          <button onclick="selectGameMode('spell')" data-mode="spell" class="mode-btn tap-card rounded-2xl p-3 text-center flex flex-col items-center gap-1 col-span-2 sm:col-span-1">
+            <span class="text-3xl">🧩✍️</span>
+            <span class="text-xs sm:text-sm font-black">Xếp chữ cái</span>
+            <span class="text-[10px] font-bold opacity-60">Nhớ cách viết</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Units Grid -->
+      <section class="theme-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg sm:text-xl font-black flex items-center gap-2">📚 Chọn bài học (16 Unit)</h3>
+          <button onclick="startSpecialRound('all')" class="btn-secondary px-4 py-2 rounded-xl text-sm font-black">
+            🚀 Chơi tất cả (ngẫu nhiên)
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="units-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: GAME PLAY SCREEN -->
+    <main id="view-game" class="view-section flex-1 flex flex-col">
+      <!-- Top Round Progress -->
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <button onclick="goHome()" class="px-4 py-2 rounded-2xl bg-white border-2 font-black text-sm shadow-sm flex items-center gap-1" style="border-color: var(--border-color);">
+          ⬅️ Về nhà
+        </button>
+        <div class="flex-1 max-w-md bg-white/70 rounded-full h-6 p-1 border-2 flex items-center gap-1" style="border-color: var(--border-color);" id="round-stars-bar">
+          <!-- Star slots populated by JS -->
+        </div>
+        <div class="px-3 py-1.5 rounded-2xl bg-white/90 font-black text-xs sm:text-sm border-2" style="border-color: var(--border-color);" id="round-badge">
+          Unit 1
+        </div>
+      </div>
+
+      <!-- Main Question Card -->
+      <div class="theme-card rounded-3xl p-4 sm:p-7 flex-1 flex flex-col items-center justify-center relative">
+        
+        <!-- Companion + Gentle Feedback Bubble -->
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-3xl sm:text-4xl" id="game-companion">🐰</span>
+          <div id="feedback-bubble" class="px-4 py-1.5 rounded-full bg-white font-extrabold text-sm sm:text-base shadow-sm border-2" style="border-color: var(--border-color);">
+            Chọn đáp án đúng nhé!
+          </div>
+        </div>
+
+        <!-- Prompt Area (Changes by minigame) -->
+        <div id="question-prompt" class="w-full max-w-xl text-center mb-4">
+          <!-- Dynamic Content -->
+        </div>
+
+        <!-- Audio Controls (Always available) -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+          <button onclick="speakCurrent(1.0)" class="btn-primary px-6 py-3 rounded-2xl text-base sm:text-lg font-black flex items-center gap-2">
+            <span>🔊</span> Nghe lại
+          </button>
+          <button onclick="speakCurrent(0.75)" class="bg-sky-500 hover:bg-sky-600 text-white px-5 py-3 rounded-2xl text-base sm:text-lg font-black flex items-center gap-2 shadow-[0_5px_0_#0284c7] active:translate-y-1 transition">
+            <span>🐢</span> Đọc chậm (0.75x)
+          </button>
+        </div>
+
+        <!-- Collapsed Hint Pill (Minimal translation dependence) -->
+        <div class="mb-5 text-center">
+          <button onclick="toggleHint()" id="hint-toggle-btn" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white/80 hover:bg-white border-2 transition" style="border-color: var(--border-color);">
+            💡 Xem gợi ý nghĩa
+          </button>
+          <div id="hint-box" class="hidden mt-2 px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-900 text-sm sm:text-base font-bold">
+            <span id="hint-vi">...</span> <span class="opacity-60 mx-1">•</span> <span id="hint-ipa" class="font-mono text-xs sm:text-sm">/.../</span>
+          </div>
+        </div>
+
+        <!-- Choices Grid / Spelling Area -->
+        <div id="answer-area" class="w-full max-w-3xl">
+          <!-- Dynamic choices or spelling tiles -->
+        </div>
+
+      </div>
+    </main>
+
+    <!-- VIEW 3: MYSTERY GIFT BOX MODAL -->
+    <div id="modal-gift" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 max-w-md w-full text-center relative">
+        <h3 class="text-2xl sm:text-3xl font-black mb-1" style="color: var(--primary);">Hoàn thành chặng! 🎉</h3>
+        <p class="font-bold opacity-80 mb-4">Bé giỏi quá! Chạm vào hộp quà bí ẩn nhé!</p>
+        
+        <div id="gift-closed" class="cursor-pointer py-4" onclick="openGiftBox()">
+          <div class="text-8xl sm:text-9xl gift-bounce inline-block">🎁</div>
+          <p class="text-sm font-black mt-3 animate-pulse" style="color: var(--primary);">Chạm để mở quà!</p>
+        </div>
+
+        <div id="gift-opened" class="hidden py-2">
+          <div class="bg-amber-50 border-4 border-amber-200 rounded-3xl p-5 mb-4 inline-block">
+            <div class="text-7xl sm:text-8xl mb-2" id="reward-sticker-emoji">🦄</div>
+            <div class="font-black text-lg text-amber-800" id="reward-sticker-name">Sticker Mới!</div>
+          </div>
+          <p class="text-sm font-bold mb-5 opacity-80">Đã cất vào Sổ Sticker của bé! (+5 ⭐)</p>
+          <div class="flex gap-3">
+            <button onclick="closeGiftAndHome()" class="flex-1 py-3.5 rounded-2xl bg-gray-100 font-black text-gray-700 border-2 border-gray-200">
+              Về nhà
+            </button>
+            <button onclick="closeGiftAndReplay()" class="flex-1 btn-primary py-3.5 rounded-2xl font-black">
+              Chơi tiếp!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: STICKER BOOK MODAL -->
+    <div id="modal-stickers" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);">
+      <div class="theme-card rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[85vh] flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-2xl font-black" style="color: var(--primary);">📒 Sổ Sticker của bé</h3>
+          <button onclick="closeModal('modal-stickers')" class="w-10 h-10 rounded-full bg-gray-100 font-black text-lg">✕</button>
+        </div>
+        <p class="text-sm font-bold opacity-75 mb-4">Mỗi khi hoàn thành 1 chặng ngắn, bé sẽ mở được 1 sticker đáng yêu!</p>
+        <div class="grid grid-cols-4 sm:grid-cols-6 gap-3 overflow-y-auto p-1" id="sticker-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: TEACHER GATE (Kid-proof check) -->
+    <div id="modal-teacher-gate" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);">
+      <div class="theme-card rounded-3xl p-6 max-w-sm w-full text-center">
+        <div class="text-4xl mb-2">🔐</div>
+        <h3 class="text-xl font-black mb-1">Góc Giáo Viên / Phụ Huynh</h3>
+        <p class="text-sm font-bold opacity-75 mb-4">Vui lòng trả lời phép tính để mở khóa:</p>
+        <div class="text-3xl font-black mb-4" id="math-question">7 + 5 = ?</div>
+        <input type="number" id="math-answer" class="w-full text-center text-2xl font-black py-3 rounded-2xl border-2 border-gray-300 mb-3 focus:outline-none focus:border-purple-500" placeholder="Nhập đáp án">
+        <p id="math-error" class="text-xs font-bold text-amber-600 mb-3 hidden">Chưa đúng, thử lại nhé!</p>
+        <div class="flex gap-2">
+          <button onclick="closeModal('modal-teacher-gate')" class="flex-1 py-3 rounded-2xl bg-gray-100 font-black">Đóng</button>
+          <button onclick="verifyTeacherGate()" class="flex-1 btn-primary py-3 rounded-2xl font-black">Mở khóa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 6: TEACHER CORNER PANEL -->
+    <div id="modal-teacher" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);">
+      <div class="theme-card rounded-3xl p-5 sm:p-7 max-w-4xl w-full max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b-2" style="border-color: var(--border-color);">
+          <h3 class="text-xl sm:text-2xl font-black" style="color: var(--primary);">👩‍🏫 Góc Giáo Viên</h3>
+          <button onclick="closeModal('modal-teacher')" class="w-10 h-10 rounded-full bg-gray-100 font-black text-lg">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto pr-1 space-y-5">
+          
+          <!-- Section 1: Weak Words Review -->
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h4 class="font-black text-amber-900">📝 Chế độ ôn từ hay sai</h4>
+              <button onclick="closeModal('modal-teacher'); startSpecialRound('weak');" class="px-4 py-2 rounded-xl bg-amber-500 text-white font-black text-sm shadow-sm">
+                Bắt đầu ôn ngay
+              </button>
+            </div>
+            <p class="text-xs font-bold text-amber-800 mb-2">Danh sách từ bé từng chọn nhầm:</p>
+            <div id="teacher-weak-list" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+          </div>
+
+          <!-- Section 2: Audio & Backup Settings -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white border-2 rounded-2xl p-4" style="border-color: var(--border-color);">
+              <h4 class="font-black mb-3">🔊 Cài đặt âm thanh</h4>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-bold">Hiệu ứng âm thanh (SFX)</span>
+                <button onclick="toggleSFX()" id="teacher-sfx-btn" class="px-4 py-1.5 rounded-full font-black text-xs bg-green-100 text-green-700">Đang BẬT</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold">Giọng đọc tiếng Anh</span>
+                <select id="teacher-accent-select" onchange="setAccent(this.value)" class="px-3 py-1.5 rounded-xl border-2 font-bold text-sm">
+                  <option value="en-US">Anh - Mỹ (en-US)</option>
+                  <option value="en-GB">Anh - Anh (en-GB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-white border-2 rounded-2xl p-4" style="border-color: var(--border-color);">
+              <h4 class="font-black mb-3">💾 Sao lưu & Khôi phục</h4>
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button onclick="exportProgressJSON()" class="flex-1 py-2 px-3 rounded-xl bg-sky-100 text-sky-800 font-black text-xs border border-sky-300">
+                  ⬇️ Xuất JSON
+                </button>
+                <label class="flex-1 py-2 px-3 rounded-xl bg-purple-100 text-purple-800 font-black text-xs border border-purple-300 text-center cursor-pointer">
+                  ⬆️ Nhập JSON
+                  <input type="file" accept=".json" onchange="importProgressJSON(event)" class="hidden">
+                </label>
+              </div>
+              <button onclick="confirmResetProgress()" class="w-full py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-black text-xs border border-gray-300">
+                🔄 Reset toàn bộ tiến độ
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 3: Add Custom Word -->
+          <div class="bg-white border-2 rounded-2xl p-4" style="border-color: var(--border-color);">
+            <h4 class="font-black mb-3">➕ Thêm từ mới</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
+              <input type="text" id="new-word-en" placeholder="Từ tiếng Anh" class="px-3 py-2 rounded-xl border-2 text-sm font-bold">
+              <input type="text" id="new-word-vi" placeholder="Nghĩa tiếng Việt" class="px-3 py-2 rounded-xl border-2 text-sm font-bold">
+              <input type="text" id="new-word-ipa" placeholder="IPA (vd: /kæt/)" class="px-3 py-2 rounded-xl border-2 text-sm font-bold">
+              <input type="text" id="new-word-emoji" placeholder="Emoji (vd: 🐱)" class="px-3 py-2 rounded-xl border-2 text-sm font-bold">
+            </div>
+            <button onclick="addCustomWord()" class="btn-secondary px-4 py-2 rounded-xl text-sm font-black">Thêm vào bộ từ</button>
+          </div>
+
+          <!-- Section 4: Word & Image Manager -->
+          <div class="bg-white border-2 rounded-2xl p-4" style="border-color: var(--border-color);">
+            <h4 class="font-black mb-2">📚 Quản lý bộ từ & Tải ảnh từ iPad</h4>
+            <p class="text-xs font-bold opacity-70 mb-3">Có thể tải ảnh trực tiếp từ thư viện iPad để thay cho biểu tượng mặc định (lưu tự động trên máy).</p>
+            <div id="teacher-words-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No alert/confirm) -->
+    <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background: rgba(0,0,0,0.5);">
+      <div class="theme-card rounded-3xl p-6 max-w-sm w-full text-center">
+        <p id="confirm-message" class="font-black text-lg mb-5">Bạn có chắc chắn?</p>
+        <div class="flex gap-3">
+          <button onclick="closeModal('modal-confirm')" class="flex-1 py-3 rounded-2xl bg-gray-100 font-black">Hủy</button>
+          <button id="confirm-yes-btn" class="flex-1 py-3 rounded-2xl bg-rose-500 text-white font-black">Đồng ý</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. VOCABULARY DATA: Exact 16 Units, 60 Words (Global Success 1)
+    // =========================================================
+    const DEFAULT_UNITS = [
+      { id: 1, title: "In the school playground", letter: "Bb", color: "#fed7aa", words: [
+        { id: "bill", en: "Bill", vi: "Bạn Bill", ipa: "/bɪl/", emoji: "👦", bg: "#ffedd5" },
+        { id: "ball", en: "ball", vi: "quả bóng", ipa: "/bɔːl/", emoji: "🏀", bg: "#fed7aa" },
+        { id: "bike", en: "bike", vi: "xe đạp", ipa: "/baɪk/", emoji: "🚲", bg: "#fef08a" },
+        { id: "book", en: "book", vi: "quyển sách", ipa: "/bʊk/", emoji: "📘", bg: "#dbeafe" }
+      ]},
+      { id: 2, title: "In the dining room", letter: "Cc", color: "#fbcfe8", words: [
+        { id: "cake", en: "cake", vi: "bánh ngọt", ipa: "/keɪk/", emoji: "🧁", bg: "#fce7f3" },
+        { id: "car", en: "car", vi: "xe ô tô", ipa: "/kɑːr/", emoji: "🚗", bg: "#dcfce7" },
+        { id: "cat", en: "cat", vi: "con mèo", ipa: "/kæt/", emoji: "🐱", bg: "#ffedd5" },
+        { id: "cup", en: "cup", vi: "cái cốc", ipa: "/kʌp/", emoji: "☕", bg: "#e0f2fe" }
+      ]},
+      { id: 3, title: "At the street market", letter: "Aa", color: "#a7f3d0", words: [
+        { id: "apple", en: "apple", vi: "quả táo", ipa: "/ˈæp.əl/", emoji: "🍎", bg: "#fee2e2" },
+        { id: "bag", en: "bag", vi: "cái túi", ipa: "/bæɡ/", emoji: "👜", bg: "#fce7f3" },
+        { id: "can", en: "can", vi: "lon nước", ipa: "/kæn/", emoji: "🥫", bg: "#ffedd5" },
+        { id: "hat", en: "hat", vi: "cái mũ", ipa: "/hæt/", emoji: "👒", bg: "#fef3c7" }
+      ]},
+      { id: 4, title: "In the bedroom", letter: "Dd", color: "#e9d5ff", words: [
+        { id: "desk", en: "desk", vi: "bàn học", ipa: "/desk/", emoji: "🪑", bg: "#ffedd5" },
+        { id: "dog", en: "dog", vi: "con chó", ipa: "/dɒɡ/", emoji: "🐶", bg: "#fef3c7" },
+        { id: "door", en: "door", vi: "cửa ra vào", ipa: "/dɔːr/", emoji: "🚪", bg: "#f3e8ff" },
+        { id: "duck", en: "duck", vi: "con vịt", ipa: "/dʌk/", emoji: "🦆", bg: "#fef08a" }
+      ]},
+      { id: 5, title: "At the fish and chip shop", letter: "Ii", color: "#fde68a", words: [
+        { id: "chicken", en: "chicken", vi: "thịt gà", ipa: "/ˈtʃɪk.ɪn/", emoji: "🍗", bg: "#ffedd5" },
+        { id: "chips", en: "chips", vi: "khoai tây chiên", ipa: "/tʃɪps/", emoji: "🍟", bg: "#fef08a" },
+        { id: "fish", en: "fish", vi: "món cá", ipa: "/fɪʃ/", emoji: "🐟", bg: "#e0f2fe" },
+        { id: "milk", en: "milk", vi: "sữa", ipa: "/mɪlk/", emoji: "🥛", bg: "#f1f5f9" }
+      ]},
+      { id: 6, title: "In the classroom", letter: "Ee", color: "#fecdd3", words: [
+        { id: "bell", en: "bell", vi: "cái chuông", ipa: "/bel/", emoji: "🔔", bg: "#fee2e2" },
+        { id: "pen", en: "pen", vi: "bút mực", ipa: "/pen/", emoji: "🖊️", bg: "#fce7f3" },
+        { id: "pencil", en: "pencil", vi: "bút chì", ipa: "/ˈpen.səl/", emoji: "✏️", bg: "#fef3c7" },
+        { id: "red", en: "red", vi: "màu đỏ", ipa: "/red/", emoji: "🟥", bg: "#fee2e2" }
+      ]},
+      { id: 7, title: "In the garden", letter: "Gg", color: "#bbf7d0", words: [
+        { id: "garden", en: "garden", vi: "khu vườn", ipa: "/ˈɡɑː.dən/", emoji: "🌻", bg: "#dcfce7" },
+        { id: "gate", en: "gate", vi: "cái cổng", ipa: "/ɡeɪt/", emoji: "⛩️", bg: "#ffedd5" },
+        { id: "girl", en: "girl", vi: "bé gái", ipa: "/ɡɜːl/", emoji: "👧", bg: "#fce7f3" },
+        { id: "goat", en: "goat", vi: "con dê", ipa: "/ɡəʊt/", emoji: "🐐", bg: "#e0f2fe" }
+      ]},
+      { id: 8, title: "In the park", letter: "Hh", color: "#ddd6fe", words: [
+        { id: "hair", en: "hair", vi: "mái tóc", ipa: "/heər/", emoji: "💇‍♀️", bg: "#fce7f3" },
+        { id: "hand", en: "hand", vi: "bàn tay", ipa: "/hænd/", emoji: "✋", bg: "#ffedd5" },
+        { id: "head", en: "head", vi: "cái đầu", ipa: "/hed/", emoji: "👦", bg: "#fef3c7" },
+        { id: "horse", en: "horse", vi: "con ngựa", ipa: "/hɔːs/", emoji: "🐴", bg: "#fde68a" }
+      ]},
+      { id: 9, title: "In the shop", letter: "Oo", color: "#fed7aa", words: [
+        { id: "clocks", en: "clocks", vi: "những chiếc đồng hồ", ipa: "/klɒks/", emoji: "⏰", bg: "#ffedd5" },
+        { id: "locks", en: "locks", vi: "những ổ khóa", ipa: "/lɒks/", emoji: "🔒", bg: "#fef3c7" },
+        { id: "mops", en: "mops", vi: "cây lau nhà", ipa: "/mɒps/", emoji: "🧹", bg: "#e0f2fe" },
+        { id: "pots", en: "pots", vi: "những cái nồi", ipa: "/pɒts/", emoji: "🍲", bg: "#fee2e2" }
+      ]},
+      { id: 10, title: "At the zoo", letter: "Mm", color: "#fbcfe8", words: [
+        { id: "mango", en: "mango", vi: "quả xoài", ipa: "/ˈmæŋ.ɡəʊ/", emoji: "🥭", bg: "#fef08a" },
+        { id: "monkey", en: "monkey", vi: "con khỉ", ipa: "/ˈmʌŋ.ki/", emoji: "🐵", bg: "#ffedd5" },
+        { id: "mother", en: "mother", vi: "người mẹ", ipa: "/ˈmʌð.ər/", emoji: "👩", bg: "#fce7f3" },
+        { id: "mouse", en: "mouse", vi: "con chuột", ipa: "/maʊs/", emoji: "🐭", bg: "#f1f5f9" }
+      ]},
+      { id: 11, title: "At the bus stop", letter: "Uu", color: "#99f6e4", words: [
+        { id: "bus", en: "bus", vi: "xe buýt", ipa: "/bʌs/", emoji: "🚌", bg: "#dcfce7" },
+        { id: "run", en: "run", vi: "chạy", ipa: "/rʌn/", emoji: "🏃", bg: "#ffedd5" },
+        { id: "sun", en: "sun", vi: "mặt trời", ipa: "/sʌn/", emoji: "☀️", bg: "#fef08a" },
+        { id: "truck", en: "truck", vi: "xe tải", ipa: "/trʌk/", emoji: "🚚", bg: "#e0f2fe" }
+      ]},
+      { id: 12, title: "At the lake", letter: "Ll", color: "#bae6fd", words: [
+        { id: "lake", en: "lake", vi: "cái hồ", ipa: "/leɪk/", emoji: "🏞️", bg: "#e0f2fe" },
+        { id: "leaf", en: "leaf", vi: "chiếc lá", ipa: "/liːf/", emoji: "🍃", bg: "#dcfce7" },
+        { id: "lemons", en: "lemons", vi: "những quả chanh", ipa: "/ˈlem.ənz/", emoji: "🍋", bg: "#fef08a" }
+      ]},
+      { id: 13, title: "In the school canteen", letter: "Nn", color: "#fef08a", words: [
+        { id: "bananas", en: "bananas", vi: "những quả chuối", ipa: "/bəˈnɑː.nəz/", emoji: "🍌", bg: "#fef9c3" },
+        { id: "noodles", en: "noodles", vi: "mì", ipa: "/ˈnuː.dəlz/", emoji: "🍜", bg: "#ffedd5" },
+        { id: "nuts", en: "nuts", vi: "các loại hạt", ipa: "/nʌts/", emoji: "🥜", bg: "#fde68a" }
+      ]},
+      { id: 14, title: "In the toy shop", letter: "Tt", color: "#c7d2fe", words: [
+        { id: "teddy bear", en: "teddy bear", vi: "gấu bông", ipa: "/ˈted.i beər/", emoji: "🧸", bg: "#ffedd5" },
+        { id: "tiger", en: "tiger", vi: "con hổ", ipa: "/ˈtaɪ.ɡər/", emoji: "🐯", bg: "#fef08a" },
+        { id: "top", en: "top", vi: "con quay", ipa: "/tɒp/", emoji: "🪀", bg: "#e0f2fe" },
+        { id: "turtle", en: "turtle", vi: "con rùa", ipa: "/ˈtɜː.təl/", emoji: "🐢", bg: "#dcfce7" }
+      ]},
+      { id: 15, title: "At the football match", letter: "Ff", color: "#bbf7d0", words: [
+        { id: "face", en: "face", vi: "khuôn mặt", ipa: "/feɪs/", emoji: "😊", bg: "#fef3c7" },
+        { id: "father", en: "father", vi: "người bố", ipa: "/ˈfɑː.ðər/", emoji: "👨", bg: "#dbeafe" },
+        { id: "foot", en: "foot", vi: "bàn chân", ipa: "/fʊt/", emoji: "🦶", bg: "#ffedd5" },
+        { id: "football", en: "football", vi: "bóng đá", ipa: "/ˈfʊt.bɔːl/", emoji: "⚽", bg: "#f1f5f9" }
+      ]},
+      { id: 16, title: "At home", letter: "Ww", color: "#fbcfe8", words: [
+        { id: "wash", en: "wash", vi: "rửa / lau", ipa: "/wɒʃ/", emoji: "🧼", bg: "#e0f2fe" },
+        { id: "water", en: "water", vi: "nước", ipa: "/ˈwɔː.tər/", emoji: "💧", bg: "#bae6fd" },
+        { id: "window", en: "window", vi: "cửa sổ", ipa: "/ˈwɪn.dəʊ/", emoji: "🪟", bg: "#fce7f3" }
+      ]}
+    ];
+
+    const STICKER_POOL = [
+      { id: "s1", emoji: "🦄", name: "Kỳ lân" },
+      { id: "s2", emoji: "🌟", name: "Sao vàng" },
+      { id: "s3", emoji: "🚀", name: "Tên lửa" },
+      { id: "s4", emoji: "🌈", name: "Cầu vồng" },
+      { id: "s5", emoji: "🦖", name: "Khủng long" },
+      { id: "s6", emoji: "🦋", name: "Bướm xinh" },
+      { id: "s7", emoji: "🍦", name: "Kem ngọt" },
+      { id: "s8", emoji: "🎨", name: "Họa sĩ" },
+      { id: "s9", emoji: "🏆", name: "Cúp vô địch" },
+      { id: "s10", emoji: "🐼", name: "Gấu trúc" },
+      { id: "s11", emoji: "🐬", name: "Cá heo" },
+      { id: "s12", emoji: "🌻", name: "Hoa hướng dương" }
+    ];
+
+    const THEMES = {
+      candy: { companion: "🐰", decors: ["⭐", "🪐", "🍭", "✨", "🌙", "🍬"] },
+      dino: { companion: "🦕", decors: ["🌿", "🐾", "🥚", "🌋", "🌴", "🦖"] },
+      garden: { companion: "🦊", decors: ["🌸", "🦋", "🍀", "🐝", "🌼", "🐞"] }
+    };
+
+    // =========================================================
+    // 2. STATE & LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = "tieng_anh_1_gs_state_v1";
+    let state = {
+      theme: "candy",
+      stars: 0,
+      stickers: [],
+      wordStats: {}, // { wordId: { correct: 0, wrong: 0, lastSeen: 0 } }
+      accent: "en-US",
+      sfx: true,
+      customWords: [],
+      customImages: {} // { wordId: dataURL }
+    };
+
+    let selectedMode = "mixed";
+    let currentRoundWords = [];
+    let currentRoundIndex = 0;
+    let currentWord = null;
+    let currentQuestionMode = "listen-pic";
+    let currentRoundTitle = "";
+    let isLocked = false;
+    let lastRoundParams = null;
+    let spellPlaced = [];
+    let spellPool = [];
+    let mathAnswer = 0;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Could not load state", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save state", e);
+      }
+      updateHeaderStats();
+    }
+
+    function getAllWords() {
+      const words = [];
+      DEFAULT_UNITS.forEach(u => u.words.forEach(w => words.push({ ...w, unitId: u.id })));
+      if (state.customWords && state.customWords.length) {
+        state.customWords.forEach(w => words.push({ ...w, unitId: "custom" }));
+      }
+      return words;
+    }
+
+    // =========================================================
+    // 3. WEB AUDIO API (Gentle SFX) & SPEECH SYNTHESIS
+    // =========================================================
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSFX(type) {
+      if (!state.sfx || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "pop") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === "tryagain") {
+        // Soft woodblock boop (never harsh buzzer)
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.15);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } else if (type === "fanfare") {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "triangle";
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.12);
+          g.gain.setValueAtTime(0.12, now + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          o.start(now + i * 0.12);
+          o.stop(now + i * 0.12 + 0.35);
+        });
+      }
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.accent || "en-US";
+        utter.rate = rate;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("SpeechSynthesis error", e);
+      }
+    }
+
+    function speakCurrent(rate = 1.0) {
+      if (currentWord) speakText(currentWord.en, rate);
+    }
+
+    function unlockAndStart() {
+      initAudioContext();
+      playSFX("pop");
+      // Unlock Safari SpeechSynthesis with an empty utterance
+      if ("speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance("");
+        window.speechSynthesis.speak(u);
+      }
+      document.getElementById("welcome-overlay").style.display = "none";
+      renderHome();
+    }
+
+    // =========================================================
+    // 4. THEME & UI HELPERS
+    // =========================================================
+    function setTheme(themeName) {
+      if (!THEMES[themeName]) themeName = "candy";
+      state.theme = themeName;
+      document.body.className = `theme-${themeName}`;
+      const t = THEMES[themeName];
+      document.getElementById("welcome-companion").textContent = t.companion;
+      document.getElementById("header-companion").textContent = t.companion;
+      document.getElementById("game-companion").textContent = t.companion;
+
+      // Update floating decorations
+      const decorEl = document.getElementById("bg-decor");
+      decorEl.innerHTML = "";
+      const positions = [
+        { top: "8%", left: "5%", delay: "0s" },
+        { top: "18%", right: "6%", delay: "1s" },
+        { top: "55%", left: "3%", delay: "2s" },
+        { top: "75%", right: "5%", delay: "0.5s" },
+        { bottom: "10%", left: "12%", delay: "1.5s" },
+        { top: "40%", right: "3%", delay: "2.5s" }
+      ];
+      t.decors.forEach((emo, i) => {
+        const span = document.createElement("span");
+        span.textContent = emo;
+        Object.assign(span.style, positions[i]);
+        span.style.animationDelay = positions[i].delay;
+        decorEl.appendChild(span);
+      });
+
+      // Highlight button in welcome overlay
+      document.querySelectorAll(".theme-pick-btn").forEach(btn => {
+        if (btn.dataset.theme === themeName) {
+          btn.style.boxShadow = "0 0 0 3px var(--primary)";
+        } else {
+          btn.style.boxShadow = "none";
+        }
+      });
+
+      saveState();
+    }
+
+    function toggleAccent() {
+      const next = state.accent === "en-US" ? "en-GB" : "en-US";
+      setAccent(next);
+    }
+
+    function setAccent(accent) {
+      state.accent = accent;
+      document.getElementById("accent-btn").textContent = accent === "en-US" ? "US 🇺🇸" : "UK 🇬🇧";
+      const sel = document.getElementById("teacher-accent-select");
+      if (sel) sel.value = accent;
+      saveState();
+      playSFX("pop");
+    }
+
+    function toggleSFX() {
+      state.sfx = !state.sfx;
+      const btn = document.getElementById("teacher-sfx-btn");
+      btn.textContent = state.sfx ? "Đang BẬT" : "Đang TẮT";
+      btn.className = state.sfx
+        ? "px-4 py-1.5 rounded-full font-black text-xs bg-green-100 text-green-700"
+        : "px-4 py-1.5 rounded-full font-black text-xs bg-gray-200 text-gray-600";
+      saveState();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("stat-stars").textContent = state.stars;
+      document.getElementById("stat-stickers").textContent = state.stickers.length;
+      const weak = getWeakWords();
+      const banner = document.getElementById("weak-words-banner");
+      if (weak.length > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("weak-count-home").textContent = weak.length;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function getWeakWords() {
+      return getAllWords().filter(w => {
+        const st = state.wordStats[w.id];
+        return st && st.wrong > 0;
+      });
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      playSFX("pop");
+      showView("view-home");
+      renderHome();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.getElementById(id).classList.remove("flex");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      document.getElementById(id).classList.add("flex");
+    }
+
+    function renderWordVisual(word, sizeClass = "text-6xl sm:text-7xl") {
+      if (state.customImages && state.customImages[word.id]) {
+        return `<img src="${state.customImages[word.id]}" alt="${word.en}" class="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-2xl mx-auto">`;
+      }
+      return `<div class="${sizeClass} leading-none select-none">${word.emoji || "⭐"}</div>`;
+    }
+
+    // =========================================================
+    // 5. HOME SCREEN
+    // =========================================================
+    function selectGameMode(mode) {
+      selectedMode = mode;
+      playSFX("pop");
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        if (btn.dataset.mode === mode) {
+          btn.style.borderColor = "var(--primary)";
+          btn.style.background = "var(--soft-bg)";
+          btn.style.transform = "scale(1.03)";
+        } else {
+          btn.style.borderColor = "var(--border-color)";
+          btn.style.background = "white";
+          btn.style.transform = "scale(1)";
+        }
+      });
+    }
+
+    function renderHome() {
+      selectGameMode(selectedMode);
+      const grid = document.getElementById("units-grid");
+      grid.innerHTML = "";
+
+      DEFAULT_UNITS.forEach(u => {
+        const card = document.createElement("button");
+        card.className = "tap-card rounded-2xl p-3 text-left flex flex-col justify-between min-h-[104px]";
+        card.onclick = () => startUnitRound(u.id);
+
+        const emojisPreview = u.words.map(w => w.emoji).slice(0, 4).join("");
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black text-slate-800" style="background:${u.color}">Unit ${u.id}</span>
+            <span class="text-sm font-black opacity-70">${u.letter}</span>
+          </div>
+          <div class="text-xs font-extrabold leading-snug mb-1.5 line-clamp-1">${u.title}</div>
+          <div class="text-lg tracking-wider">${emojisPreview}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (state.customWords.length > 0) {
+        const card = document.createElement("button");
+        card.className = "tap-card rounded-2xl p-3 text-left flex flex-col justify-between min-h-[104px]";
+        card.onclick = () => startSpecialRound("custom");
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black bg-purple-200 text-purple-900">Tự thêm</span>
+            <span class="text-sm font-black opacity-70">${state.customWords.length} từ</span>
+          </div>
+          <div class="text-xs font-extrabold leading-snug mb-1.5">Bộ từ của giáo viên</div>
+          <div class="text-lg">${state.customWords.slice(0, 4).map(w => w.emoji).join("")}</div>
+        `;
+        grid.appendChild(card);
+      }
+      updateHeaderStats();
+    }
+
+    // =========================================================
+    // 6. GAME ENGINE (4 Minigames)
+    // =========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startUnitRound(unitId) {
+      initAudioContext();
+      playSFX("pop");
+      const unit = DEFAULT_UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      lastRoundParams = { type: "unit", id: unitId };
+      currentRoundTitle = `Unit ${unit.id}: ${unit.letter}`;
+      currentRoundWords = shuffle(unit.words);
+      currentRoundIndex = 0;
+      showView("view-game");
+      loadQuestion();
+    }
+
+    function startSpecialRound(type) {
+      initAudioContext();
+      playSFX("pop");
+      let pool = [];
+      if (type === "weak") {
+        pool = getWeakWords();
+        if (pool.length === 0) return;
+        currentRoundTitle = "Ôn từ hay quên";
+      } else if (type === "custom") {
+        pool = state.customWords;
+        currentRoundTitle = "Bộ từ tự thêm";
+      } else {
+        pool = getAllWords();
+        currentRoundTitle = "Chơi tổng hợp";
+      }
+      lastRoundParams = { type: type };
+      currentRoundWords = shuffle(pool).slice(0, 5); // Short round: 5 words max
+      currentRoundIndex = 0;
+      showView("view-game");
+      loadQuestion();
+    }
+
+    function renderRoundProgress() {
+      const bar = document.getElementById("round-stars-bar");
+      bar.innerHTML = "";
+      currentRoundWords.forEach((_, idx) => {
+        const span = document.createElement("span");
+        span.className = "flex-1 text-center text-sm sm:text-base transition-all";
+        if (idx < currentRoundIndex) span.textContent = "⭐";
+        else if (idx === currentRoundIndex) span.textContent = "🔸";
+        else span.textContent = "⚪";
+        bar.appendChild(span);
+      });
+      document.getElementById("round-badge").textContent = currentRoundTitle;
+    }
+
+    function toggleHint() {
+      const box = document.getElementById("hint-box");
+      box.classList.toggle("hidden");
+      playSFX("pop");
+    }
+
+    function setFeedback(msg) {
+      document.getElementById("feedback-bubble").textContent = msg;
+    }
+
+    function getSmartDistractors(target, count = 3) {
+      const all = getAllWords().filter(w => w.id !== target.id);
+      const tLow = target.en.toLowerCase();
+      // Prioritize same first letter or same unit (similar phonics/spelling)
+      const similar = all.filter(w => w.en.toLowerCase()[0] === tLow[0] || w.unitId === target.unitId);
+      const others = all.filter(w => !similar.includes(w));
+      const picked = [...shuffle(similar), ...shuffle(others)].slice(0, count);
+      return shuffle([target, ...picked]);
+    }
+
+    function loadQuestion() {
+      isLocked = false;
+      currentWord = currentRoundWords[currentRoundIndex];
+      renderRoundProgress();
+
+      // Reset hint (hidden by default!)
+      document.getElementById("hint-box").classList.add("hidden");
+      document.getElementById("hint-vi").textContent = currentWord.vi;
+      document.getElementById("hint-ipa").textContent = currentWord.ipa;
+
+      // Determine game mode for this question
+      if (selectedMode === "mixed") {
+        const modes = ["listen-pic", "word-pic", "listen-word", "spell"];
+        currentQuestionMode = modes[currentRoundIndex % modes.length];
+      } else {
+        currentQuestionMode = selectedMode;
+      }
+
+      const promptEl = document.getElementById("question-prompt");
+      const answerEl = document.getElementById("answer-area");
+      answerEl.innerHTML = "";
+
+      if (currentQuestionMode === "listen-pic") {
+        setFeedback("Bé nghe rồi chọn hình đúng nhé!");
+        promptEl.innerHTML = `<div class="text-5xl sm:text-6xl mb-1 animate-bounce">🎧</div><p class="text-sm font-bold opacity-70">Nghe từ và chạm vào hình</p>`;
+        const choices = getSmartDistractors(currentWord, 3);
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto";
+        choices.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = "tap-card rounded-3xl p-4 sm:p-6 flex items-center justify-center min-h-[130px] sm:min-h-[160px]";
+          btn.style.background = item.bg || "#fff";
+          btn.innerHTML = renderWordVisual(item);
+          btn.onclick = () => checkChoice(item.id === currentWord.id, btn);
+          grid.appendChild(btn);
+        });
+        answerEl.appendChild(grid);
+        setTimeout(() => speakCurrent(1.0), 300);
+
+      } else if (currentQuestionMode === "word-pic") {
+        setFeedback("Đọc từ và tìm hình giống nhất nhé!");
+        promptEl.innerHTML = `<div class="inline-block px-7 py-3 rounded-3xl bg-white border-4 text-3xl sm:text-5xl font-black tracking-wide shadow-sm" style="border-color: var(--primary); color: var(--primary);">${currentWord.en}</div>`;
+        const choices = getSmartDistractors(currentWord, 3);
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto";
+        choices.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = "tap-card rounded-3xl p-4 sm:p-6 flex items-center justify-center min-h-[130px] sm:min-h-[160px]";
+          btn.style.background = item.bg || "#fff";
+          btn.innerHTML = renderWordVisual(item);
+          btn.onclick = () => checkChoice(item.id === currentWord.id, btn);
+          grid.appendChild(btn);
+        });
+        answerEl.appendChild(grid);
+
+      } else if (currentQuestionMode === "listen-word") {
+        setFeedback("Nghe xem đó là chữ nào nhé!");
+        promptEl.innerHTML = `<div class="text-5xl sm:text-6xl mb-1 animate-bounce">👂</div><p class="text-sm font-bold opacity-70">Nghe từ và chọn thẻ chữ đúng</p>`;
+        const choices = getSmartDistractors(currentWord, 3);
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-2 gap-3 sm:gap-4 max-w-xl mx-auto";
+        choices.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = "tap-card rounded-3xl p-5 sm:p-7 flex items-center justify-center min-h-[90px] sm:min-h-[110px] text-2xl sm:text-3xl font-black";
+          btn.style.color = "var(--text-main)";
+          btn.textContent = item.en;
+          btn.onclick = () => checkChoice(item.id === currentWord.id, btn);
+          grid.appendChild(btn);
+        });
+        answerEl.appendChild(grid);
+        setTimeout(() => speakCurrent(1.0), 300);
+
+      } else if (currentQuestionMode === "spell") {
+        setFeedback("Chạm các chữ cái để xếp thành từ đúng nhé!");
+        promptEl.innerHTML = `<div class="inline-block p-4 rounded-3xl bg-white border-4 shadow-sm" style="border-color: var(--border-color); background:${currentWord.bg || '#fff'}">${renderWordVisual(currentWord, "text-6xl sm:text-7xl")}</div>`;
+        setupSpellingGame(answerEl);
+        setTimeout(() => speakCurrent(1.0), 300);
+      }
+    }
+
+    function recordStat(wordId, isCorrect) {
+      if (!state.wordStats[wordId]) state.wordStats[wordId] = { correct: 0, wrong: 0, lastSeen: 0 };
+      if (isCorrect) state.wordStats[wordId].correct++;
+      else state.wordStats[wordId].wrong++;
+      state.wordStats[wordId].lastSeen = Date.now();
+      saveState();
+    }
+
+    function checkChoice(isCorrect, btnEl) {
+      if (isLocked) return;
+      if (isCorrect) {
+        isLocked = true;
+        btnEl.classList.add("correct-state");
+        playSFX("correct");
+        state.stars++;
+        recordStat(currentWord.id, true);
+        const praises = ["Giỏi quá! ⭐", "Tuyệt vời! 🎉", "Chính xác rồi! 🌟", "Bé siêu lắm! 💖"];
+        setFeedback(praises[Math.floor(Math.random() * praises.length)]);
+        speakCurrent(1.0);
+        setTimeout(nextQuestion, 1100);
+      } else {
+        // Gentle feedback only!
+        btnEl.classList.remove("wiggle");
+        void btnEl.offsetWidth; // trigger reflow
+        btnEl.classList.add("wiggle");
+        playSFX("tryagain");
+        recordStat(currentWord.id, false);
+        const encourages = ["Thử lại nhé! 💪", "Gần đúng rồi!", "Nghe lại xem nào! 👂"];
+        setFeedback(encourages[Math.floor(Math.random() * encourages.length)]);
+      }
+    }
+
+    // Spelling Minigame
+    function setupSpellingGame(container) {
+      const targetStr = currentWord.en;
+      spellPlaced = new Array(targetStr.length).fill(null);
+      const chars = [];
+      for (let i = 0; i < targetStr.length; i++) {
+        if (targetStr[i] === " ") {
+          spellPlaced[i] = { char: " ", isSpace: true };
+        } else {
+          chars.push({ id: i, char: targetStr[i], used: false });
+        }
+      }
+      spellPool = shuffle(chars);
+      renderSpellingUI(container);
+    }
+
+    function renderSpellingUI(container) {
+      container.innerHTML = "";
+
+      // Slots row
+      const slotsRow = document.createElement("div");
+      slotsRow.className = "flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-6 min-h-[64px]";
+      spellPlaced.forEach((slot, idx) => {
+        if (slot && slot.isSpace) {
+          const gap = document.createElement("div");
+          gap.className = "w-6 sm:w-8";
+          slotsRow.appendChild(gap);
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.className = "letter-tile border-2";
+        if (slot) {
+          btn.style.background = "var(--primary)";
+          btn.style.color = "white";
+          btn.style.borderColor = "var(--primary-dark)";
+          btn.textContent = slot.char;
+          btn.onclick = () => {
+            if (isLocked) return;
+            playSFX("pop");
+            const poolItem = spellPool.find(p => p.id === slot.id);
+            if (poolItem) poolItem.used = false;
+            spellPlaced[idx] = null;
+            renderSpellingUI(container);
+          };
+        } else {
+          btn.style.background = "rgba(255,255,255,0.7)";
+          btn.style.borderColor = "var(--border-color)";
+          btn.style.borderStyle = "dashed";
+          btn.textContent = "";
+        }
+        slotsRow.appendChild(btn);
+      });
+      container.appendChild(slotsRow);
+
+      // Pool row
+      const poolRow = document.createElement("div");
+      poolRow.className = "flex flex-wrap justify-center gap-2.5 sm:gap-3";
+      spellPool.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "letter-tile bg-white border-2";
+        btn.style.borderColor = "var(--border-color)";
+        btn.style.color = "var(--text-main)";
+        if (item.used) {
+          btn.style.opacity = "0.25";
+          btn.style.pointerEvents = "none";
+        }
+        btn.textContent = item.char;
+        btn.onclick = () => {
+          if (isLocked || item.used) return;
+          const emptyIdx = spellPlaced.findIndex(s => s === null);
+          if (emptyIdx === -1) return;
+          playSFX("pop");
+          item.used = true;
+          spellPlaced[emptyIdx] = item;
+          renderSpellingUI(container);
+          checkSpellingComplete(slotsRow, container);
+        };
+        poolRow.appendChild(btn);
+      });
+      container.appendChild(poolRow);
+    }
+
+    function checkSpellingComplete(slotsRow, container) {
+      if (spellPlaced.includes(null)) return;
+      const formed = spellPlaced.map(s => s.char).join("");
+      if (formed === currentWord.en) {
+        isLocked = true;
+        playSFX("correct");
+        state.stars++;
+        recordStat(currentWord.id, true);
+        setFeedback(`Xuất sắc! "${currentWord.en}" ⭐`);
+        speakCurrent(1.0);
+        setTimeout(nextQuestion, 1300);
+      } else {
+        slotsRow.classList.add("wiggle");
+        playSFX("tryagain");
+        recordStat(currentWord.id, false);
+        setFeedback("Sắp đúng rồi! Chạm chữ để đổi chỗ nhé!");
+        setTimeout(() => slotsRow.classList.remove("wiggle"), 500);
+      }
+    }
+
+    function nextQuestion() {
+      currentRoundIndex++;
+      if (currentRoundIndex >= currentRoundWords.length) {
+        showGiftBox();
+      } else {
+        loadQuestion();
+      }
+    }
+
+    // =========================================================
+    // 7. MYSTERY GIFT BOX & CONFETTI
+    // =========================================================
+    function showGiftBox() {
+      document.getElementById("gift-closed").classList.remove("hidden");
+      document.getElementById("gift-opened").classList.add("hidden");
+      openModal("modal-gift");
+      playSFX("fanfare");
+    }
+
+    function openGiftBox() {
+      playSFX("correct");
+      document.getElementById("gift-closed").classList.add("hidden");
+      document.getElementById("gift-opened").classList.remove("hidden");
+
+      const sticker = STICKER_POOL[Math.floor(Math.random() * STICKER_POOL.length)];
+      if (!state.stickers.includes(sticker.id)) {
+        state.stickers.push(sticker.id);
+      }
+      state.stars += 5;
+      saveState();
+
+      document.getElementById("reward-sticker-emoji").textContent = sticker.emoji;
+      document.getElementById("reward-sticker-name").textContent = sticker.name;
+      fireConfetti();
+    }
+
+    function closeGiftAndHome() {
+      closeModal("modal-gift");
+      goHome();
+    }
+
+    function closeGiftAndReplay() {
+      closeModal("modal-gift");
+      if (lastRoundParams) {
+        if (lastRoundParams.type === "unit") startUnitRound(lastRoundParams.id);
+        else startSpecialRound(lastRoundParams.type);
+      } else {
+        goHome();
+      }
+    }
+
+    function openStickerBook() {
+      playSFX("pop");
+      const grid = document.getElementById("sticker-grid");
+      grid.innerHTML = "";
+      STICKER_POOL.forEach(s => {
+        const unlocked = state.stickers.includes(s.id);
+        const div = document.createElement("div");
+        div.className = "rounded-2xl p-3 text-center border-2 flex flex-col items-center justify-center aspect-square";
+        div.style.borderColor = unlocked ? "var(--primary)" : "#e5e7eb";
+        div.style.background = unlocked ? "white" : "#f3f4f6";
+        div.innerHTML = `
+          <div class="text-4xl ${unlocked ? '' : 'grayscale opacity-30'}">${unlocked ? s.emoji : '❓'}</div>
+          <div class="text-[10px] font-black mt-1 ${unlocked ? '' : 'opacity-40'}">${unlocked ? s.name : 'Chưa mở'}</div>
+        `;
+        grid.appendChild(div);
+      });
+      openModal("modal-stickers");
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = [];
+      const colors = ["#ec4899", "#8b5cf6", "#38bdf8", "#facc15", "#4ade80", "#fb923c"];
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 100,
+          w: 8 + Math.random() * 8,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 5,
+          vx: -2 + Math.random() * 4,
+          rot: Math.random() * 360
+        });
+      }
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 120) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // =========================================================
+    // 8. TEACHER CORNER (Gate, Weak Words, Export/Import, Upload Image)
+    // =========================================================
+    function openTeacherGate() {
+      playSFX("pop");
+      const a = 4 + Math.floor(Math.random() * 6);
+      const b = 3 + Math.floor(Math.random() * 6);
+      mathAnswer = a + b;
+      document.getElementById("math-question").textContent = `${a} + ${b} = ?`;
+      document.getElementById("math-answer").value = "";
+      document.getElementById("math-error").classList.add("hidden");
+      openModal("modal-teacher-gate");
+    }
+
+    function verifyTeacherGate() {
+      const val = parseInt(document.getElementById("math-answer").value, 10);
+      if (val === mathAnswer) {
+        closeModal("modal-teacher-gate");
+        renderTeacherPanel();
+        openModal("modal-teacher");
+      } else {
+        document.getElementById("math-error").classList.remove("hidden");
+        playSFX("tryagain");
+      }
+    }
+
+    function renderTeacherPanel() {
+      // Weak words
+      const weakEl = document.getElementById("teacher-weak-list");
+      const weak = getWeakWords();
+      if (weak.length === 0) {
+        weakEl.innerHTML = `<span class="opacity-60">Chưa có từ nào bé hay sai. Tuyệt vời!</span>`;
+      } else {
+        weakEl.innerHTML = weak.map(w => {
+          const st = state.wordStats[w.id];
+          return `<span class="px-2.5 py-1 rounded-full bg-white border border-amber-300">${w.emoji} ${w.en} (sai: ${st.wrong})</span>`;
+        }).join("");
+      }
+
+      // Audio buttons sync
+      document.getElementById("teacher-accent-select").value = state.accent;
+      const sfxBtn = document.getElementById("teacher-sfx-btn");
+      sfxBtn.textContent = state.sfx ? "Đang BẬT" : "Đang TẮT";
+
+      // Words list with iPad image upload
+      const listEl = document.getElementById("teacher-words-list");
+      listEl.innerHTML = "";
+      getAllWords().forEach(w => {
+        const hasImg = state.customImages && state.customImages[w.id];
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 p-2 rounded-xl bg-gray-50 border border-gray-200";
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-2xl">${hasImg ? '🖼️' : w.emoji}</span>
+            <div class="truncate">
+              <div class="font-black text-sm leading-tight">${w.en}</div>
+              <div class="text-[11px] opacity-70 truncate">${w.vi}</div>
+            </div>
+          </div>
+          <label class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-300 text-xs font-black cursor-pointer shrink-0 hover:bg-gray-100">
+            📷 Ảnh
+            <input type="file" accept="image/*" class="hidden" onchange="uploadWordImage(event, '${w.id}')">
+          </label>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function uploadWordImage(event, wordId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (!state.customImages) state.customImages = {};
+        state.customImages[wordId] = e.target.result;
+        saveState();
+        renderTeacherPanel();
+        playSFX("correct");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addCustomWord() {
+      const en = document.getElementById("new-word-en").value.trim();
+      const vi = document.getElementById("new-word-vi").value.trim();
+      const ipa = document.getElementById("new-word-ipa").value.trim() || "/.../";
+      const emoji = document.getElementById("new-word-emoji").value.trim() || "⭐";
+      if (!en || !vi) return;
+      state.customWords.push({
+        id: "custom_" + Date.now(),
+        en, vi, ipa, emoji, bg: "#f3e8ff"
+      });
+      document.getElementById("new-word-en").value = "";
+      document.getElementById("new-word-vi").value = "";
+      document.getElementById("new-word-ipa").value = "";
+      document.getElementById("new-word-emoji").value = "";
+      saveState();
+      renderTeacherPanel();
+      renderHome();
+      playSFX("correct");
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tien_do_tieng_anh_1.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...state, ...imported };
+          saveState();
+          setTheme(state.theme);
+          renderTeacherPanel();
+          renderHome();
+          playSFX("correct");
+        } catch (err) {
+          console.warn("Invalid JSON", err);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetProgress() {
+      document.getElementById("confirm-message").textContent = "Bạn có chắc muốn xóa toàn bộ sao, sticker và lịch sử học?";
+      document.getElementById("confirm-yes-btn").onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          theme: state.theme,
+          stars: 0,
+          stickers: [],
+          wordStats: {},
+          accent: "en-US",
+          sfx: true,
+          customWords: [],
+          customImages: {}
+        };
+        saveState();
+        closeModal("modal-confirm");
+        renderTeacherPanel();
+        renderHome();
+      };
+      openModal("modal-confirm");
+    }
+
+    // =========================================================
+    // 9. INIT
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      setTheme(state.theme);
+      setAccent(state.accent);
+      renderHome();
+    });
+  </script>
+</body>
+</html>
